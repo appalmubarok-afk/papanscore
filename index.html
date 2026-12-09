@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<script src="config.js"></script>
+<title>Papan Score Digital SMP IT Al Mubarok</title>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eef6;--ink:#0e1b3d;--mut:#62708f;--line:#d6dde9;--pan:#fff;--ac:#2563ff;--gold:#ffc233;--win:#fff3c9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font:15px/1.4 Barlow,system-ui,sans-serif;background:var(--bg) radial-gradient(900px 320px at 85% -60px,#cfdcff,transparent)}
+h1,h2,.rn,.sc,.big{font-family:'Barlow Condensed',Impact,sans-serif;letter-spacing:.01em}
+header{background:linear-gradient(120deg,#0e1b3d,#173a85);color:#fff;padding:max(10px,env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px -8px rgba(14,27,61,.6)}
+.lg{width:38px;height:38px;flex:none}
+.ttl{flex:1;min-width:0}.ttl h1{margin:0;font-size:25px;line-height:1.05;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{color:#a9bdf0;display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk{background:rgba(255,255,255,.15);color:#fff;width:40px;height:40px;border-radius:12px;padding:0;font-size:28px;line-height:1;flex:none}
+.bk[hidden]{display:none}
+#st{font-size:12px;color:#a9bdf0;text-align:right;max-width:90px;min-width:0}
+main{padding:22px 20px;max-width:1500px;margin:auto}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:600}
+button.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button.x{background:transparent;color:#c0392b;padding:4px 8px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;max-width:100%}
+.hd{font-size:34px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--pan);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;cursor:pointer;border-top:5px solid var(--ac);box-shadow:0 10px 24px -16px rgba(14,27,61,.5);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card h2{margin:0;font-size:28px;line-height:1.1}
+.new{border:2px dashed #9db4ee;background:transparent;box-shadow:none;align-items:center;justify-content:center;min-height:140px;color:var(--ac)}
+.mut{color:var(--mut)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin-bottom:18px;background:#fff;padding:5px;border-radius:14px;width:max-content;max-width:100%;box-shadow:0 6px 18px -14px rgba(14,27,61,.6)}
+.tabs button{background:none;color:var(--mut);padding:9px 16px;display:flex;gap:7px;align-items:center}
+.tabs .on{background:var(--ink);color:#fff}
+.pan{background:var(--pan);border-radius:16px;padding:18px;margin-bottom:16px;max-width:760px;box-shadow:0 10px 24px -18px rgba(14,27,61,.5)}
+.warn{background:#fff4d6;border:1px solid #f0d27a;padding:10px 14px;border-radius:12px;margin-bottom:14px}
+.f{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;margin:8px 0}
+.tm{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;margin:6px 0}
+.br{position:relative;display:flex;gap:56px;overflow-x:auto;padding:4px 6px 24px;align-items:stretch}
+.br>svg{position:absolute;left:0;top:0;pointer-events:none}
+.col{display:flex;flex-direction:column;min-width:250px;gap:12px;position:relative;z-index:1}
+.rn{font-size:20px;font-weight:700;text-align:center;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;width:100%}
+.fin .rn{background:var(--gold);color:var(--ink)}
+.ms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:16px}
+.m{background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 18px -12px rgba(14,27,61,.5)}
+.m.bye{opacity:.55}
+.mh{font-size:12px;color:var(--mut);padding:4px 10px;display:flex;justify-content:space-between;background:#f6f8fc}
+.t{display:grid;grid-template-columns:1fr 46px 24px;gap:6px;align-items:center;padding:5px 8px 5px 10px;border-top:1px solid var(--line);min-height:44px;border-left:4px solid transparent}
+.t.w{background:var(--win);border-left-color:var(--gold);font-weight:600}
+.t.l{color:var(--mut)}
+.t select{width:100%;padding:4px}
+.sc{width:46px;height:34px;font-size:22px;text-align:center;font-weight:700;padding:0;background:var(--ink);color:#fff;border:0;border-radius:8px;-moz-appearance:textfield}
+.sc::-webkit-inner-spin-button{display:none}
+.t.w .sc{background:var(--ac)}
+.sc:disabled{background:#c9d1e3}
+.tw{padding:0;width:24px;height:24px;background:transparent;color:#b6bed3}
+.t.w .tw{color:var(--ink)}
+.tools{margin-bottom:14px}
+@media(max-width:640px){
+ main{padding:14px 12px 96px}
+ .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;width:auto;max-width:none;border-radius:18px 18px 0 0;padding:6px 8px max(8px,env(safe-area-inset-bottom));gap:4px;z-index:20;box-shadow:0 -8px 24px -12px rgba(14,27,61,.4)}
+ .tabs button{flex:1;flex-direction:column;gap:0;font-size:12px;padding:6px 2px;border-radius:12px}
+ .f,.grid{grid-template-columns:1fr}
+ input,select,textarea{font-size:16px}
+ .hd{font-size:28px}
+ .br{gap:46px;scroll-snap-type:x proximity}
+ .col{min-width:min(290px,82vw);scroll-snap-align:center}
+ .ttl h1{font-size:22px}
+}
+
+header{display:grid;grid-template-columns:auto 1fr auto;gap:10px;text-align:left}
+.hl{display:flex}.hc{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0}
+.lgb{width:46px;height:46px;padding:0;background:none;border-radius:12px;flex:none;overflow:hidden}
+.lgb .lg{width:100%;height:100%;object-fit:contain;border-radius:12px;display:block}
+.ttl{text-align:left}.ttl h1{font-size:24px;white-space:normal;overflow:visible;line-height:1.1}
+.ttl small{white-space:normal}
+main{text-align:center}
+.hd{text-align:center}
+.grid{grid-template-columns:repeat(auto-fit,minmax(260px,340px));justify-content:center}
+.card{align-items:center;text-align:center}
+.tabs{margin:0 auto 18px}
+.pan{margin:0 auto 16px}
+.f{grid-template-columns:1fr;gap:4px;justify-items:center;text-align:center}
+.f input,.f select{width:100%;text-align:center}
+.f input[type=checkbox]{width:22px}
+textarea{text-align:center}
+.tm input{text-align:center}
+.tools{justify-content:center}
+.br>.col:first-child{margin-left:auto}.br>.col:last-of-type{margin-right:auto}
+.t>span{text-align:center}
+.no{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:7px;background:#e8efff;color:var(--ac);font-size:12px;margin-right:7px;font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(14,27,61,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.md{background:#fff;border-radius:20px;padding:22px;width:min(440px,100%);max-height:90vh;overflow:auto;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.md h3{margin:0 0 8px;font:700 28px 'Barlow Condensed',sans-serif}
+.md input{width:100%;text-align:center;margin-top:10px}
+.ma{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.ma button[hidden]{display:none}
+.dr{background:var(--ink);color:#fff;border-radius:16px;padding:16px;margin:8px 0}
+.dr .big{font-size:54px;line-height:1;color:var(--gold)}
+.dnm{font-size:26px;font-weight:600;min-height:36px;overflow-wrap:anywhere}
+.dl{text-align:left;max-height:26vh;overflow:auto;padding-left:38px;margin:8px 0}
+.pv{width:96px;height:96px;object-fit:contain;margin:6px auto;display:block}
+@media(max-width:640px){
+ header{grid-template-columns:auto 1fr auto;gap:8px;padding-left:10px;padding-right:10px}
+ .ttl h1{font-size:16px}.lgb{width:38px;height:38px}
+ .grid{grid-template-columns:1fr}
+ #st{font-size:11px}
+}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 16px 28px;margin:0 auto 28px;max-width:980px;color:#fff;background:linear-gradient(135deg,#0e1b3d,#1d46b8 62%,#2563ff);box-shadow:0 24px 40px -24px rgba(14,27,61,.7)}
+.hin{position:relative;z-index:1}
+.court{position:absolute;left:50%;top:58%;width:460px;height:460px;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.09);border-radius:50%}
+.court:after{content:"";position:absolute;left:-200px;right:-200px;top:50%;border-top:3px solid rgba(255,255,255,.09)}
+.hero h2{font-size:42px;line-height:1.05;margin:6px 0 8px}
+.hero p{color:#cbd8ff;max-width:520px;margin:0 auto 14px}
+.art{width:min(400px,92%);display:block;margin:0 auto}
+.art text{fill:#fff;font:600 11px Barlow,sans-serif}
+.sl rect{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.5)}
+.sl{animation:fi .5s both}
+@keyframes fi{from{opacity:0;transform:translateX(-12px)}}
+.ln{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;animation:dr .8s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.trophy{transform-box:fill-box;transform-origin:center bottom;animation:tp .7s 1.9s both cubic-bezier(.2,1.6,.4,1)}
+@keyframes tp{from{transform:scale(0)}}
+.shine{animation:sh 2.8s 2.8s infinite}
+@keyframes sh{0%,60%,100%{opacity:.2}30%{opacity:.9}}
+.spk{transform-box:fill-box;transform-origin:center;animation:sp 2.2s 2.6s infinite ease-in-out}
+@keyframes sp{50%{transform:scale(.4) rotate(45deg);opacity:.5}}
+.fl{position:absolute;font-size:30px;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(14deg)}}
+.cf{position:absolute;top:-14px;width:7px;height:12px;border-radius:2px;opacity:.8;animation:cfa 6s linear infinite}
+@keyframes cfa{to{transform:translateY(440px) rotate(540deg)}}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px}
+.chips b{font:700 20px 'Barlow Condensed',sans-serif;color:var(--gold)}
+button.gold{background:var(--gold);color:var(--ink);font-size:16px;padding:11px 26px;border-radius:14px}
+.ico{font-size:32px;width:62px;height:62px;border-radius:18px;background:#e8efff;display:grid;place-items:center;margin-top:-2px}
+.bar{width:100%;height:8px;background:#e3e8f3;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563ff,#ffc233);border-radius:6px;transform-origin:left;animation:gr .9s ease-out both}
+@keyframes gr{from{transform:scaleX(0)}}
+@media(max-width:640px){.hero h2{font-size:30px}.fl{font-size:22px}.hero{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.hero *,.bar i{animation:none!important}.ln{stroke-dashoffset:0}}
+.hero{max-width:none;width:100%;margin:0 0 22px;padding:10px 28px;border-radius:22px}
+.hin{display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left}
+.tx{min-width:0}
+.hero h2{font-size:32px;margin:0 0 4px}
+.hero p{max-width:none;margin:0 0 10px}
+.chips{justify-content:flex-start;margin:0}
+.art{width:230px;height:auto;margin:0;flex:none}
+.court{width:300px;height:300px;top:50%}
+@keyframes cfa{to{transform:translateY(220px) rotate(540deg)}}
+@media(max-width:640px){
+ .hero{padding:10px 14px;border-radius:18px}
+ .hero h2{font-size:20px}.hero p,.fl{display:none}
+ .art{width:120px}.chips span{padding:3px 10px;font-size:13px}.chips b{font-size:17px}
+ .hin{gap:8px}
+}
+</style>
+</head>
+<body>
+<header><div class="hl"><button class="bk" id="bk" hidden onclick="home()" aria-label="Kembali ke semua papan">‹</button></div>
+<div class="hc"><button class="lgb" id="lgw" onclick="logoDlg()" aria-label="Ganti logo" title="Klik untuk mengganti logo"></button>
+<div class="ttl"><h1 id="ht">Papan Score Digital SMP Islam Terpadu Al Mubarok</h1><small id="hs"></small></div></div><span id="st"></span></header>
+<main id="app"></main>
+<script>
+let B=[],C=null,tab='bagan',man=false,tm;
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* koneksi ke backend Apps Script (alamat diatur di config.js) */
+const READ=['getAll','getLogo'];
+async function api(f,...a){
+  if(!window.API_URL||/GANTI/.test(API_URL))throw new Error('API_URL belum diisi di config.js');
+  const r=READ.includes(f)
+    ?await fetch(API_URL+'?action='+f,{cache:'no-store'})
+    :await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:f,args:a,pin:sessionStorage.getItem('pin')||''})});
+  const j=await r.json();
+  if(j.error=='PIN'){const p=await ask('PIN admin','Masukkan PIN');if(!p)throw new Error('PIN diperlukan');sessionStorage.setItem('pin',p);return api(f,...a)}
+  if(j.error)throw new Error(j.error);
+  return j.data}
+const st=t=>$('#st').textContent=t;
+function save(){st('Menyimpan…');clearTimeout(tm);tm=setTimeout(()=>api('saveBoard',C).then(()=>st('Tersimpan ✓')).catch(e=>st('Gagal: '+e.message)),400)}
+const sig=()=>C.teams.map(t=>t.id).join();
+const tname=id=>(C.teams.find(t=>t.id==id)||{}).name||'(tim dihapus)';
+
+/* ---------- logika bagan ---------- */
+function calc(b){
+  const idx={},res={},sl={};
+  b.rounds.forEach(r=>r.matches.forEach(m=>idx[m.id]=m));
+  const slot=(s,d)=>{
+    if(!s)return{};if(s.bye)return{bye:1};if(s.team)return{id:s.team};
+    if(s.src&&d<30){const r=rs(s.src.m,d+1);return{id:r&&(s.src.t=='W'?r.w:r.l)||null}}return{}};
+  function rs(id,d=0){
+    if(res[id])return res[id];const m=idx[id];if(!m)return null;
+    const a=slot(m.a,d),c=slot(m.b,d);sl[id]=[a,c];let w=null,l=null;
+    if(a.bye&&!c.bye)w=c.id;else if(c.bye&&!a.bye)w=a.id;
+    else if(!a.bye){let k=m.win;if(!k&&m.sa!=null&&m.sb!=null&&m.sa!==m.sb)k=m.sa>m.sb?'A':'B';
+      if(k=='A'){w=a.id;l=c.id}else if(k=='B'){w=c.id;l=a.id}}
+    return res[id]={w:w||null,l:l||null}}
+  b.rounds.forEach(r=>r.matches.forEach(m=>rs(m.id)));
+  return{res,sl}}
+
+async function gen(){
+  if(C.teams.length<2)return info('Buat bagan','Minimal 2 tim/peserta.');
+  if(C.rounds.length&&!await conf('Buat ulang bagan?','Skor yang sudah diisi akan terhapus.','Buat ulang'))return;
+  const T=[...C.teams],n=T.length;
+  if(C.set.seed=='random')T.sort(()=>Math.random()-.5);
+  let z=2;while(z<n)z*=2;
+  let ord=[1,2];while(ord.length<z)ord=ord.flatMap(x=>[x,ord.length*2+1-x]);
+  const rounds=[];let prev=[];
+  for(let r=0,c=z;c>=2;r++,c/=2){
+    const ms=[];
+    for(let i=0;i<c/2;i++){
+      const m={id:uid(),a:{},b:{}};
+      if(r==0)[ord[2*i],ord[2*i+1]].forEach((sd,j)=>m[j?'b':'a']=sd<=n?{team:T[sd-1].id}:{bye:1});
+      else{m.a={src:{m:prev[2*i].id,t:'W'}};m.b={src:{m:prev[2*i+1].id,t:'W'}}}
+      ms.push(m)}
+    rounds.push({name:c==2?'Final':c==4?'Semi Final':c==8?'Perempat Final':'Babak '+c+' Besar',matches:ms});prev=ms}
+  if(z>n)rounds[0].name=C.set.first||'Penyisihan';
+  if(C.set.third&&z>=4){const s=rounds[rounds.length-2].matches;
+    rounds[rounds.length-1].matches.push({id:uid(),third:1,a:{src:{m:s[0].id,t:'L'}},b:{src:{m:s[1].id,t:'L'}}})}
+  C.rounds=rounds;C.gen=sig();save();tab='bagan';render()}
+
+/* ---------- beranda ---------- */
+function home(){C=null;render()}
+function summary(b){
+  const {res}=calc(b),real=b.rounds.flatMap(r=>r.matches),fin=b.rounds.length&&b.rounds[b.rounds.length-1].matches.find(m=>!m.third);
+  const done=real.filter(m=>res[m.id]&&res[m.id].w).length,ch=fin&&res[fin.id].w;
+  return{done,total:real.length,ch:ch&&(b.teams.find(t=>t.id==ch)||{}).name}}
+function homeHTML(){
+  const S=B.map(summary),EM=['⚽','🏀','🏐','🏸','🏓','🏆'],col=['#ffc233','#ff6b6b','#4cd4a5','#7fb0ff','#fff'];
+  const cf=Array.from({length:14},(_,i)=>`<span class="cf" style="left:${(i*7+3)%97}%;background:${col[i%5]};animation-delay:${(i*.7)%6}s;animation-duration:${5+i%4}s"></span>`).join('');
+  const L=(d,t)=>`<path class="ln" d="${d}" style="animation-delay:${t}s"/>`;
+  const slot=(y,n,t)=>`<g class="sl" style="animation-delay:${t}s"><rect x="10" y="${y-11}" width="70" height="22" rx="7"/><text x="45" y="${y+4}" text-anchor="middle">${n}</text></g>`;
+  const art=`<svg class="art" viewBox="0 0 330 190" role="img" aria-label="Ilustrasi bagan turnamen menuju piala juara">
+    ${slot(30,'Tim 1',0)}${slot(66,'Tim 2',.1)}${slot(124,'Tim 3',.2)}${slot(160,'Tim 4',.3)}
+    ${L('M80 30H112V66H80',.5)}${L('M80 124H112V160H80',.6)}${L('M112 48H150',.9)}${L('M112 142H150',1)}
+    ${L('M150 48H182V142H150',1.2)}${L('M182 95H226',1.5)}
+    <g class="trophy"><path d="M240 62h36v20a18 18 0 0 1-36 0z" fill="#ffc233"/><path d="M240 68h-10a10 10 0 0 0 10 20M276 68h10a10 10 0 0 1-10 20" stroke="#ffc233" stroke-width="4" fill="none"/>
+      <rect x="254" y="98" width="8" height="14" fill="#ffc233"/><rect x="243" y="112" width="30" height="8" rx="3" fill="#ff9f1a"/>
+      <ellipse class="shine" cx="249" cy="75" rx="3" ry="9" fill="#fff" opacity=".7"/></g>
+    <path class="spk" d="M258 36l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z" fill="#fff"/></svg>`;
+  const teams=B.reduce((a,b)=>a+b.teams.length,0),done=S.reduce((a,x)=>a+x.done,0);
+  const hero=`<section class="hero"><div class="court"></div>${cf}
+    <span class="fl" style="left:50%;top:10%">⚽</span><span class="fl" style="left:60%;bottom:8%;animation-delay:-1.5s">🏀</span>
+    <span class="fl" style="left:70%;top:12%;animation-delay:-3s">🏐</span><span class="fl" style="left:40%;bottom:10%;animation-delay:-4.5s">🏸</span>
+    <div class="hin"><div class="tx"><h2>Atur turnamen, bagan tersusun otomatis</h2>
+    <p>Undi nomor, buat bagan dari penyisihan sampai final, lalu catat skor langsung dari ponsel.</p>
+    <div class="chips"><span><b>${B.length}</b> papan</span><span><b>${teams}</b> tim/peserta</span><span><b>${done}</b> pertandingan selesai</span></div></div>${art}</div></section>`;
+  return `${hero}<h2 class="hd">Papan turnamen</h2><div class="grid">${B.map((b,i)=>{const s=S[i],pct=s.total?Math.round(s.done/s.total*100):0;return `<div class="card" onclick="openB('${b.id}')">
+    <div class="ico">${s.ch?'🏆':EM[b.id.charCodeAt(0)%EM.length]}</div>
+    <h2>${esc(b.name)}</h2><span class="mut">${esc(b.info)||'&nbsp;'}</span>
+    <span>${b.teams.length} tim/peserta · ${s.done}/${s.total} pertandingan</span>
+    <div class="bar" aria-label="Progres ${pct}%"><i style="width:${pct}%"></i></div>
+    <span class="big" style="font-size:20px">${s.ch?'Juara: '+esc(s.ch):'<span class=mut>Belum ada juara</span>'}</span>
+    <div><button class="x" onclick="event.stopPropagation();delB('${b.id}')">Hapus</button></div></div>`}).join('')}
+    <div class="card new" onclick="newB()"><span style="font-size:34px">➕</span><span class="big" style="font-size:24px">Papan baru</span></div></div>
+    ${B.length?'':'<p class="mut">Belum ada papan. Buat papan pertama untuk satu pertandingan atau turnamen.</p>'}`}
+function openB(id){C=B.find(b=>b.id==id);tab=C.rounds.length?'bagan':'tim';man=false;render()}
+async function newB(){
+  const name=await ask('Papan baru','Nama papan / pertandingan');if(!name)return;
+  C={id:uid(),name,info:'',teams:[],rounds:[],gen:'',set:{seed:'order',third:true,first:'Penyisihan'}};
+  B.push(C);tab='tim';save();render()}
+async function delB(id){const b=B.find(x=>x.id==id);if(!await conf('Hapus papan?','Papan "'+esc(b.name)+'" beserta semua datanya akan dihapus.','Hapus'))return;
+  B=B.filter(x=>x.id!=id);api('deleteBoard',id);render()}
+
+/* ---------- papan ---------- */
+function boardHTML(){
+  const tabs=[['bagan','🏆','Bagan & Skor'],['tim','👥','Tim / Peserta'],['set','⚙️','Pengaturan']];
+  const stale=C.rounds.length&&C.gen!=sig();
+  return `<h2 class="hd" style="margin-bottom:4px">${esc(C.name)}</h2><p class="mut" style="margin:0 0 14px">${esc(C.info)}</p><div class="tabs">${tabs.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()"><span>${t[1]}</span><span>${t[2]}</span></button>`).join('')}</div>
+    ${stale?'<div class="warn">Daftar tim berubah sejak bagan dibuat. Buka <b>Pengaturan Bagan</b> lalu klik <b>Buat ulang bagan</b>, atau atur tim langsung di bagan (mode atur manual).</div>':''}
+    ${tab=='tim'?teamsHTML():tab=='set'?setHTML():bracketHTML()}`}
+
+function teamsHTML(){
+  return `<div class="pan"><b>Tambah tim / peserta</b><p class="mut" style="margin:4px 0 8px">Satu nama per baris. Boleh tempel banyak nama sekaligus.</p>
+    <textarea id="bulk" rows="5" style="width:100%" placeholder="Garuda FC&#10;Elang Muda&#10;SMA 1"></textarea>
+    <div class="row" style="margin-top:8px"><button onclick="addTeams()">Tambah</button>
+    <button class="g" onclick="undian()">🎲 Undian nomor</button> <button class="g" onclick="shuffleT()">Acak urutan</button></div></div>
+    <div class="pan"><b>Daftar (${C.teams.length}) — nomor = urutan undian / unggulan</b>
+    ${C.teams.map((t,i)=>`<div class="tm"><span class="mut">${i+1}</span>
+      <input value="${esc(t.name)}" onchange="C.teams[${i}].name=this.value;save()">
+      <span><button class="g" onclick="mv(${i},-1)">↑</button> <button class="g" onclick="mv(${i},1)">↓</button>
+      <button class="x" onclick="delT('${t.id}')">Hapus</button></span></div>`).join('')||'<p class="mut">Belum ada tim.</p>'}</div>`}
+function addTeams(){const v=$('#bulk').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  v.forEach(n=>C.teams.push({id:uid(),name:n}));save();render()}
+function shuffleT(){C.teams.sort(()=>Math.random()-.5);save();render()}
+function mv(i,d){const j=i+d;if(j<0||j>=C.teams.length)return;[C.teams[i],C.teams[j]]=[C.teams[j],C.teams[i]];save();render()}
+function delT(id){
+  C.teams=C.teams.filter(t=>t.id!=id);
+  C.rounds.forEach(r=>r.matches.forEach(m=>['a','b'].forEach(k=>{if(m[k].team==id)m[k]={}})));save();render()}
+
+function setHTML(){const s=C.set;
+  return `<div class="pan"><div class="f"><label>Nama papan</label><input value="${esc(C.name)}" onchange="C.name=this.value;save()"></div>
+    <div class="f"><label>Keterangan / tanggal</label><input value="${esc(C.info)}" onchange="C.info=this.value;save()"></div>
+    <div class="f"><label>Penempatan tim</label><select onchange="C.set.seed=this.value;save()">
+      <option value="order" ${s.seed=='order'?'selected':''}>Sesuai urutan daftar (unggulan)</option>
+      <option value="random" ${s.seed=='random'?'selected':''}>Acak saat bagan dibuat</option></select></div>
+    <div class="f"><label>Perebutan juara 3</label><input type="checkbox" ${s.third?'checked':''} onchange="C.set.third=this.checked;save()" style="width:20px;height:20px"></div>
+    <div class="f"><label>Nama babak awal bila ada BYE</label><input value="${esc(s.first)}" onchange="C.set.first=this.value;save()"></div>
+    <p class="mut">Jumlah tim saat ini: <b>${C.teams.length}</b>. Bagan menyesuaikan otomatis: jika bukan 4, 8, 16, dst., tim unggulan teratas mendapat BYE dan babak awal menjadi penyisihan. Nama babak, tim, dan pertandingan tetap bisa diubah manual di tab Bagan.</p>
+    <button onclick="gen()">${C.rounds.length?'Buat ulang bagan':'Buat bagan'}</button></div>`}
+
+/* ---------- bagan & skor ---------- */
+function bracketHTML(){
+  if(!C.rounds.length)return `<div class="pan">Bagan belum dibuat. Isi tim di tab <b>Tim / Peserta</b>, lalu klik <b>Buat bagan</b> di <b>Pengaturan Bagan</b>.
+    <div style="margin-top:10px"><button onclick="gen()">Buat bagan dari ${C.teams.length} tim</button> <button class="g" onclick="addMan()">Mulai kosong (manual)</button></div></div>`;
+  const {res,sl}=calc(C),num={};let n=0;
+  C.rounds.forEach(r=>r.matches.forEach(m=>num[m.id]=++n));
+  const opts=(m,k,ri)=>{const s=m[k],cur=s.bye?'bye':s.team?'t:'+s.team:s.src?s.src.t.toLowerCase()+':'+s.src.m:'';
+    const o=(v,l)=>`<option value="${v}" ${cur==v?'selected':''}>${esc(l)}</option>`;
+    return o('','— kosong —')+o('bye','BYE')+'<optgroup label="Tim">'+C.teams.map(t=>o('t:'+t.id,t.name)).join('')+'</optgroup>'
+      +'<optgroup label="Dari pertandingan sebelumnya">'+C.rounds.slice(0,ri).flatMap(r=>r.matches).map(x=>o('w:'+x.id,'Pemenang M'+num[x.id])+o('l:'+x.id,'Kalah M'+num[x.id])).join('')+'</optgroup>'
+      +'<option value="new">+ Tim baru…</option>'};
+  const card=(m,ri)=>{const s=sl[m.id]||[{},{}],r=res[m.id]||{};
+    const row=(k,i)=>{const x=s[i],S=m[k],sc=k=='a'?'sa':'sb',w=r.w&&r.w==x.id;
+      const nm=x.bye?'BYE':x.id?tname(x.id):S.src?(S.src.t=='W'?'Pemenang':'Kalah')+' M'+num[S.src.m]:'—';
+      return `<div class="t ${w?'w':r.w?'l':''}">${man?`<select onchange="setSlot('${m.id}','${k}',this.value)">${opts(m,k,ri)}</select>`:`<span>${x.id?no(x.id):''}${esc(nm)}</span>`}
+        <input class="sc" type="number" step="any" value="${m[sc]??''}" ${x.bye?'disabled':''} onchange="setSc('${m.id}','${sc}',this.value)" aria-label="Skor ${esc(nm)}">
+        <button class="tw" title="Tandai pemenang manual" ${x.bye?'disabled':''} onclick="setWin('${m.id}','${k.toUpperCase()}')">✔</button></div>`};
+    const bye=s[0].bye||s[1].bye;
+    return `<div class="m ${bye?'bye':''}" data-m="${m.id}"><div class="mh"><span>M${num[m.id]}${m.third?' · Juara 3':''}</span>${man?`<button class="x" style="padding:0" onclick="delM(${ri},'${m.id}')">hapus</button>`:''}</div>${row('a',0)}${row('b',1)}</div>`};
+  const fin=C.rounds[C.rounds.length-1].matches.find(x=>!x.third),ch=fin&&res[fin.id]&&res[fin.id].w;
+  return `<div class="row tools"><label class="row"><input type="checkbox" ${man?'checked':''} onchange="man=this.checked;render()" style="width:18px;height:18px"> Mode atur manual (pilih tim, tambah/hapus pertandingan & babak)</label>
+    ${ch?`<span class="big" style="font-size:24px;margin-left:auto">🏆 Juara: ${esc(tname(ch))}</span>`:''}</div>
+    <div class="br">${C.rounds.map((r,ri)=>`<div class="col ${ri==C.rounds.length-1?'fin':''}"><div><input class="rn" value="${esc(r.name)}" onchange="C.rounds[${ri}].name=this.value;save()" aria-label="Nama babak">
+      ${man?`<div class="row" style="margin-top:4px"><button class="g" onclick="addM(${ri})">+ Pertandingan</button><button class="x" onclick="delR(${ri})">Hapus babak</button></div>`:''}</div>
+      <div class="ms">${r.matches.map(m=>card(m,ri)).join('')}</div></div>`).join('')}
+      ${man?'<div class="col" style="min-width:150px"><button class="g" onclick="addR()">+ Babak</button></div>':''}</div>`}
+
+function find(id){let r;C.rounds.forEach(x=>x.matches.forEach(m=>{if(m.id==id)r=m}));return r}
+function setSc(id,k,v){const m=find(id);m[k]=v===''?null:+v;m.win=null;
+  api('updateMatch',C.id,id,{[k]:m[k],win:null}).then(()=>st('Tersimpan ✓')).catch(e=>st('Gagal: '+e.message));st('Menyimpan…');render()}
+function setWin(id,k){const m=find(id);m.win=m.win==k?null:k;
+  api('updateMatch',C.id,id,{win:m.win}).then(()=>st('Tersimpan ✓'));st('Menyimpan…');render()}
+async function setSlot(id,k,v){const m=find(id);
+  if(v=='new'){const n=await ask('Tim / peserta baru','Nama tim / peserta');if(!n)return render();const t={id:uid(),name:n};C.teams.push(t);v='t:'+t.id}
+  m[k]=v==''?{}:v=='bye'?{bye:1}:v[0]=='t'?{team:v.slice(2)}:{src:{m:v.slice(2),t:v[0].toUpperCase()}};
+  save();render()}
+function addM(ri){C.rounds[ri].matches.push({id:uid(),a:{},b:{}});save();render()}
+function delM(ri,id){C.rounds[ri].matches=C.rounds[ri].matches.filter(m=>m.id!=id);
+  C.rounds.forEach(r=>r.matches.forEach(m=>['a','b'].forEach(k=>{if(m[k].src&&m[k].src.m==id)m[k]={}})));save();render()}
+function addR(){C.rounds.push({name:'Babak baru',matches:[]});save();render()}
+function addMan(){C.rounds=[{name:'Final',matches:[{id:uid(),a:{},b:{}}]}];man=true;save();render()}
+async function delR(ri){if(!await conf('Hapus babak?','Babak "'+esc(C.rounds[ri].name)+'" beserta pertandingannya akan dihapus.','Hapus'))return;
+  const ids=C.rounds[ri].matches.map(m=>m.id);C.rounds.splice(ri,1);
+  C.rounds.forEach(r=>r.matches.forEach(m=>['a','b'].forEach(k=>{if(m[k].src&&ids.includes(m[k].src.m))m[k]={}})));save();render()}
+
+const LOGO_SVG='<svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2563ff"/><path d="M9 14h11v10h9M9 34h11V24" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="24" r="5.5" fill="#ffc233"/></svg>';
+let LOGO='';
+const paintLogo=()=>$('#lgw').innerHTML=LOGO?`<img class="lg" alt="Logo" src="${LOGO}">`:LOGO_SVG;
+const no=id=>{const i=C.teams.findIndex(t=>t.id==id);return i<0?'':`<i class="no">${i+1}</i>`};
+/* kotak dialog pop-up */
+function dlg(o){return new Promise(res=>{
+  const d=document.createElement('div');d.className='ov';
+  d.innerHTML=`<div class="md" role="dialog" aria-modal="true"><h3>${esc(o.title)}</h3><div class="mb">${o.body||''}</div>${o.input!=null?`<input id="dl0" value="${esc(o.input)}" placeholder="${esc(o.ph||'')}">`:''}${o.actions===false?'':`<div class="ma">${o.cancel===false?'':'<button class="g" id="dc">Batal</button>'}<button id="do">${o.ok||'OK'}</button></div>`}</div>`;
+  document.body.appendChild(d);
+  const q=x=>d.querySelector(x),inp=q('#dl0'),c=q('#dc'),ok=q('#do');
+  const close=v=>{d.remove();res(v)};
+  if(ok)ok.onclick=()=>close(inp?inp.value.trim():true);
+  if(c)c.onclick=()=>close(null);
+  d.onclick=e=>{if(e.target==d&&o.actions===false)close(null)};
+  d.onkeydown=e=>{if(e.key=='Escape')close(null);if(e.key=='Enter'&&inp)ok.click()};
+  if(o.mount)o.mount(d,close);(inp||ok||q('button')).focus()})}
+const ask=(t,ph)=>dlg({title:t,input:'',ph,ok:'Simpan'});
+const conf=(t,msg,ok)=>dlg({title:t,body:msg,ok:ok||'Ya'});
+const info=(t,msg)=>dlg({title:t,body:msg,cancel:false});
+
+function undian(){
+  if(C.teams.length<2)return info('Undian nomor','Tambahkan minimal 2 tim/peserta terlebih dahulu.');
+  let pool=[...C.teams],got=[],busy=false;
+  dlg({title:'Undian Nomor',actions:false,mount(d,close){
+    const q=x=>d.querySelector(x);
+    q('.mb').innerHTML=`<p class="mut" style="margin:0">Nomor dibagikan acak. Hasil yang disimpan menggantikan urutan tim.</p>
+      <div class="dr"><div class="big" id="dn"></div><div class="dnm" id="dnm"></div></div><ol class="dl" id="dls"></ol>
+      <div class="ma"><button class="g" id="ux">Tutup</button><button class="g" id="ua">Undi semua</button><button id="u1">Undi</button><button id="sv" hidden>Simpan hasil</button></div>`;
+    const upd=()=>{const l=pool.length;q('#dn').textContent=l?'No. '+(got.length+1):'Selesai';
+      q('#dnm').textContent=l?'Tekan "Undi"':'Semua nomor sudah dibagi';
+      q('#dls').innerHTML=got.map(t=>`<li>${esc(t.name)}</li>`).join('');
+      q('#u1').hidden=q('#ua').hidden=!l;q('#sv').hidden=!!l;q('#dls').scrollTop=1e5};
+    const one=()=>new Promise(r=>{let i=0;const iv=setInterval(()=>{
+      q('#dnm').textContent=pool[Math.floor(Math.random()*pool.length)].name;
+      if(++i>14){clearInterval(iv);got.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);upd();r()}},70)});
+    q('#u1').onclick=async()=>{if(busy)return;busy=true;await one();busy=false};
+    q('#ua').onclick=()=>{if(busy)return;pool.sort(()=>Math.random()-.5);got.push(...pool);pool=[];upd()};
+    q('#sv').onclick=()=>{C.teams=got;C.set.seed='order';save();close(1);render()};
+    q('#ux').onclick=()=>close(null);upd()}})}
+
+function logoDlg(){
+  dlg({title:'Logo aplikasi',actions:false,mount(d,close){
+    const q=x=>d.querySelector(x);
+    q('.mb').innerHTML=`<div class="lgb" style="margin:0 auto;width:96px;height:96px;background:#e9eef6">${LOGO?`<img class="lg" src="${LOGO}" alt="">`:LOGO_SVG}</div>
+      <p class="mut">Pilih gambar (PNG/JPG) dari perangkat. Gambar akan dikecilkan otomatis.</p>
+      <input type="file" id="lf" accept="image/*">
+      <div class="ma"><button class="g" id="lr">Pakai logo bawaan</button><button class="g" id="lx">Tutup</button></div>`;
+    const put=u=>{st('Menyimpan…');api('saveLogo',u).then(()=>{LOGO=u;paintLogo();st('Tersimpan ✓');close(1)}).catch(e=>st('Gagal: '+e.message))};
+    q('#lx').onclick=()=>close(null);q('#lr').onclick=()=>put('');
+    q('#lf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+      r.onload=()=>{const im=new Image();im.onload=()=>{let z=128,u;
+        do{const k=Math.min(1,z/Math.max(im.width,im.height)),c=document.createElement('canvas');
+          c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+          u=c.toDataURL('image/png');z-=32}while(u.length>45000&&z>32);
+        put(u)};im.src=r.result};r.readAsDataURL(f)}}})}
+
+function draw(){
+  const br=$('.br');if(!br||!C)return;const o=br.querySelector(':scope>svg');if(o)o.remove();
+  const R=br.getBoundingClientRect(),res=calc(C).res;let off='',on='';
+  const P=(e,side)=>{const r=e.getBoundingClientRect();return{x:(side?r.right:r.left)-R.left+br.scrollLeft,y:r.top-R.top+r.height/2}};
+  C.rounds.forEach(r=>r.matches.forEach(m=>['a','b'].forEach((k,i)=>{
+    const sr=m[k].src;if(!sr||sr.t!='W')return;
+    const f=br.querySelector('[data-m="'+sr.m+'"]'),t=br.querySelector('[data-m="'+m.id+'"]');if(!f||!t)return;
+    const a=P(f,1),b=P(t.querySelectorAll('.t')[i],0),x=(a.x+b.x)/2,d=`M${a.x} ${a.y}H${x}V${b.y}H${b.x}`;
+    if(res[sr.m]&&res[sr.m].w)on+=d;else off+=d})));
+  br.insertAdjacentHTML('beforeend',`<svg width="${br.scrollWidth}" height="${br.scrollHeight}"><path d="${off}" fill="none" stroke="#a9b6d3" stroke-width="2" stroke-linejoin="round"/><path d="${on}" fill="none" stroke="#2563ff" stroke-width="2.5" stroke-linejoin="round"/></svg>`)}
+function render(){
+  $('#app').innerHTML=C?boardHTML():homeHTML();
+  $('#bk').hidden=!C;
+  $('#hs').textContent=C?C.name:'Bagan turnamen & skor otomatis';
+  requestAnimationFrame(draw)}
+addEventListener('resize',draw);if(document.fonts)document.fonts.ready.then(draw);
+if(!window.API_URL||/GANTI/.test(API_URL))info('Backend belum terhubung','Isi <b>API_URL</b> di file <b>config.js</b> dengan alamat web app Apps Script.');
+paintLogo();api('getLogo').then(u=>{LOGO=u;paintLogo()}).catch(()=>{});
+st('Memuat…');api('getAll').then(d=>{B=d;st('');render()}).catch(e=>st('Gagal memuat: '+e.message));
+</script>
+</body>
+</html>
